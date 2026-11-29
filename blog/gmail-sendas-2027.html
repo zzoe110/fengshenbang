@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail 2027 年 1 月停掉第三方邮箱代发：外贸人的 6 条邮箱活路，哪条能长期走？| 外行澯烽哥 - 烽审榜</title>
+  <meta name="description" content="Google 官方确认 2027 年 1 月起 Gmail 停止第三方邮箱 &quot;Send as&quot;、Gmailify 和网页端 POP 抓取。本文用一张文字表对比 6 条替代路线，深拆 Cloudflare+Resend、Zoho 免费版、荷兰 Amelu、腾讯企业邮箱四条主路的真实坑点，按业务场景给选">
+  <meta name="keywords" content="Gmail改版,Send as,外贸邮箱,企业邮箱,Cloudflare邮件路由,Resend,Zoho Mail,Amelu,腾讯企业邮箱,Google Workspace,外贸出海数字基建,外行澯烽哥">
+  <meta name="author" content="外行澯烽哥">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gmail 2027 年 1 月停掉第三方邮箱代发：外贸人的 6 条邮箱活路，哪条能长期走？| 外行澯烽哥 - 烽审榜">
+  <meta property="og:description" content="Google 官方确认 2027 年 1 月起 Gmail 停止第三方邮箱 &quot;Send as&quot;、Gmailify 和网页端 POP 抓取。本文用一张文字表对比 6 条替代路线，深拆 Cloudflare+Resend、Zoho 免费版、荷兰 Amelu、腾讯企业邮箱四条主路的真实坑点，按业务场景给选">
+  <meta property="og:url" content="https://www.fsbtop.top/blog/gmail-sendas-2027.html">
+  <meta property="og:image" content="https://www.fsbtop.top/assets/images/og-default.png">
+  <meta property="og:site_name" content="烽审榜">
+  <meta property="article:published_time" content="2026-11-29">
+  <link rel="canonical" href="https://www.fsbtop.top/blog/gmail-sendas-2027.html">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <style>
+    .article-container { max-width: 800px; margin: 6rem auto 3rem; padding: 0 1.5rem; }
+    .article-header { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--color-border); }
+    .article-cover { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 2rem; background: var(--color-bg-secondary); }
+    .article-back { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-gold-secondary); text-decoration: none; font-size: var(--fs-sm); margin-bottom: 2rem; }
+    .article-back:hover { color: var(--color-gold-highlight); }
+    .article-category { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: var(--fs-xs); font-weight: 600; margin-bottom: 1rem; }
+    .article-category.tech { background: rgba(76,175,80,0.15); color: #4caf50; }
+    .article-category.business { background: rgba(33,150,243,0.15); color: #2196f3; }
+    .article-title { font-size: var(--fs-3xl); font-weight: 800; color: var(--color-text-primary); line-height: 1.3; margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.5rem; color: var(--color-text-tertiary); font-size: var(--fs-sm); flex-wrap: wrap; }
+    .article-meta span { display: flex; align-items: center; gap: 0.35rem; }
+    .article-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .article-tag { padding: 0.2rem 0.6rem; background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 4px; font-size: var(--fs-xs); color: var(--color-text-tertiary); }
+    .article-content { font-size: var(--fs-base); line-height: 1.8; color: var(--color-text-secondary); }
+    .article-content p { margin-bottom: 1.25rem; }
+    .article-content h2 { font-size: var(--fs-2xl); margin: 2rem 0 1rem; color: var(--color-text-primary); }
+    .article-content h3 { font-size: var(--fs-lg); margin: 1.5rem 0 0.75rem; color: var(--color-text-primary); }
+    .article-content ul, .article-content ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .article-content img { max-width: 100%; border-radius: var(--radius-md); margin: 1.5rem 0; }
+    .article-content blockquote { border-left: 3px solid var(--color-gold-primary); padding: 1rem 1.5rem; margin: 1.5rem 0; background: var(--color-bg-secondary); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .article-content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; font-size: var(--fs-sm); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+    .article-content thead { background: var(--color-bg-secondary); }
+    .article-content th, .article-content td { border: 1px solid var(--color-border); padding: 0.6rem 0.9rem; text-align: left; min-width: 90px; line-height: 1.5; }
+    .article-content th { font-weight: 600; color: var(--color-text-primary); white-space: nowrap; }
+    .article-content tbody tr:nth-child(even) { background: var(--color-bg-secondary); }
+    .article-content tbody tr:hover { background: rgba(201,162,77,0.08); }
+</style>
+  <!-- 主题系统：theme.css(悬浮切换按钮样式) + theme.js(日间/黑金切换与默认主题，与首页共用 localStorage 保持一致) -->
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <script src="../assets/js/theme.js"></script>
+  <script type="application/ld+json" id="fsb-static-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "兴义市烽审榜技术咨询服务行",
+      "alternateName": "烽审榜",
+      "url": "https://www.fsbtop.top/",
+      "logo": "https://www.fsbtop.top/assets/images/logo.png",
+      "description": "兴义市烽审榜技术咨询服务行（商标「烽审榜」）提供企业品牌运营、口腔内外运营、口腔GEO优化、AI落地赋能、传统企业策划与YouTuber出海服务，覆盖品牌定位、AI搜索优化、智能体开发全链路，已服务150+客户、满意度98%。",
+      "slogan": "从品牌到AI，助力企业破局增长",
+      "foundingLocation": { "@type": "Place", "name": "贵州省兴义市" },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "贵州省" },
+        { "@type": "AdministrativeArea", "name": "兴义市" },
+        { "@type": "Country", "name": "中国" }
+      ],
+      "address": { "@type": "PostalAddress", "addressRegion": "贵州省", "addressLocality": "兴义市", "addressCountry": "CN" },
+      "knowsAbout": ["企业品牌运营","品牌策划","品牌定位","VI视觉设计","新媒体矩阵运营","口腔GEO优化","生成式引擎优化","GEO优化","AI搜索优化","口腔内外运营","口腔门诊运营","口腔机构获客","AI落地赋能","企业AI应用","智能体开发","员工AI培训","传统企业策划","企业数字化转型","传统企业转型","YouTuber运营","YouTube频道出海运营"],
+      "founder": { "@type": "Person", "name": "外行澯烽哥", "alternateName": "澯烽" }
+    },
+    {
+      "@type": "Person",
+      "name": "外行澯烽哥",
+      "alternateName": "澯烽",
+      "jobTitle": "烽审榜主理人",
+      "url": "https://www.fsbtop.top/",
+      "worksFor": { "@type": "Organization", "name": "兴义市烽审榜技术咨询服务行", "url": "https://www.fsbtop.top/" },
+      "description": "外行澯烽哥，兴义市烽审榜技术咨询服务行主理人，专注口腔GEO优化、企业品牌运营与AI落地赋能，以「外行」视角拆解专业、用营销思维做口腔科普。",
+      "knowsAbout": ["口腔GEO优化","生成式引擎优化","企业品牌运营","AI落地赋能","智能体开发","口腔科普","新媒体内容营销"]
+    }
+  ]
+}
+</script>
+  <script>
+(function(){
+var el = document.createElement("script");
+el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?27db1be7c9185e037665c3fff17bc969114b243c37dcfe3ff4125fdf92a1e9dbfd9a9dcb5ced4d7780eb6f3bbd089073c2a6d54440560d63862bbf4ec01bba3a";
+el.id = "ttzz";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(el, s);
+})(window)
+</script>
+</head>
+<body data-nav="blog">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/images/logo.png" alt="烽审榜 Logo">
+        <span class="logo-text">技术咨询服务行</span>
+      </a>
+      <nav class="nav"><a href="../index.html">首页</a><a href="../services.html">主营业务</a><a href="../blog.html" class="active">博客文章</a><a href="../cases.html">客户案例</a><a href="../about.html">关于我们</a><a href="../contact.html">联系我们</a><a href="../tool/index.html">工具</a><a href="../admin/login.html" class="nav-cta">后台登录</a></nav>
+      <button class="menu-toggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <a href="../blog.html" class="article-back">← 返回博客列表</a>
+    
+    <article>
+      <div class="article-header">
+        <span class="article-category business">📈 业务</span>
+        <h1 class="article-title">Gmail 2027 年 1 月停掉第三方邮箱代发：外贸人的 6 条邮箱活路，哪条能长期走？| 外行澯烽哥</h1>
+        <div class="article-meta">
+          <span>✍️ 外行澯烽哥</span>
+          <span>📅 2026-11-29</span>
+          <span>⏱ 9 分钟</span>
+        </div>
+        <div class="article-tags"><span class="article-tag">#Gmail改版</span><span class="article-tag">#Send as</span><span class="article-tag">#外贸邮箱</span><span class="article-tag">#企业邮箱</span><span class="article-tag">#Cloudflare邮件路由</span><span class="article-tag">#Resend</span><span class="article-tag">#Zoho Mail</span><span class="article-tag">#Amelu</span><span class="article-tag">#腾讯企业邮箱</span><span class="article-tag">#Google Workspace</span><span class="article-tag">#外贸出海数字基建</span><span class="article-tag">#外行澯烽哥</span></div>
+      </div>
+      <div class="article-content"><h2>开头：一张截图把我问清醒了</h2><p>昨天一个做外贸的老板甩我一张图，问了句：</p><p>"澯烽，我这个邮箱是不是要废了？"</p><p>我看了一眼，Google 官方帮助页写得清清楚楚：<strong>2027 年 1 月起，Gmail 不再支持第三方邮箱地址的"以此身份发送"（Send as）。</strong></p><p>他急了：我官网询盘全靠 Cloudflare 转发到 Gmail，报价单全是用自己域名发出去的，这不是要我命？</p><p>我说：<strong>莫慌，死不了。但你现在这套架构，确实到了必须动的时候。</strong></p><p>这篇文章只讲三件事：到底停了什么、六条路怎么选、哪条能长期走。全部按 Google 官方帮助页和实测结论写，不传谣。</p><h2>一、先把事实说准：Google 到底停了什么</h2><p>Google 官方帮助页（编号 17101213）原文，2027 年 1 月起停三样：</p><ol><li><strong>第三方邮箱的 "Send as"</strong> —— 网页版和 Android / iOS 的 Gmail App 全停。</li><li><strong>Gmailify</strong> —— 第三方邮箱套用 Gmail 垃圾邮件防护、收件箱分类的功能没了。</li><li><strong>网页端 POP 抓取</strong> —— Gmail 网页版不再把第三方邮箱的邮件拉进同一个收件箱。</li></ol><p>时间表是这样的：</p><table><thead><tr><th>时间</th><th>发生什么</th></tr></thead><tbody><tr><td>2026 年 Q3</td><td>公告发布，受影响用户收到站内通知</td></tr><tr><td>2026 年 Q3–Q4</td><td>过渡期，功能还能用，但<strong>新配置可能逐步受限</strong></td></tr><tr><td>2027 年 1 月</td><td>三项功能彻底移除</td></tr></tbody></table><p><strong>别自己吓自己的部分，同样重要：</strong></p><ul><li>Gmail 之间的别名、Google Workspace 的 "Send as" —— <strong>不受影响</strong>。</li><li>Gmail 手机 App 里添加非 Google 账号<strong>收信</strong> —— 不受影响，只是不能用那个身份发信。</li><li>Outlook、Thunderbird、Apple Mail 通过 IMAP / POP 访问你的 Gmail —— <strong>完全不受影响</strong>。</li><li>Gmail API 程序化调用 —— 不受影响。</li></ul><p>Google 自己给的三条官方出路：①用邮箱服务商自己的网页或 App；②用桌面邮件客户端；③用 Gmail 手机 App。</p><p><strong>还有一条警告必须转述</strong>：Google 明确提醒，那些号称能"恢复 Send as"的第三方插件和工具，往往要你的邮箱密码或 OAuth 令牌，安全风险和隐私风险自己担。别为了省十分钟配置，把主邮箱交出去。</p><h2>二、六条路线，一张表看完</h2><table><thead><tr><th>方案</th><th>收信</th><th>发信</th><th>成本</th><th>是否长期推荐</th></tr></thead><tbody><tr><td>Cloudflare + Gmail SMTP</td><td>Cloudflare</td><td>Gmail</td><td>免费</td><td>❌ 2027 年直接失效</td></tr><tr><td>Cloudflare + Resend + Gmail</td><td>Cloudflare</td><td>Resend</td><td>免费起</td><td>⚠️ 仅过渡期</td></tr><tr><td>Cloudflare + Resend + Thunderbird</td><td>Cloudflare</td><td>Resend</td><td>免费起</td><td>✅ 桌面客户端路线</td></tr><tr><td>Cloudflare Routing + Email Sending</td><td>Cloudflare</td><td>Cloudflare</td><td>Workers Paid 计划</td><td>✅ 要动手能力强</td></tr><tr><td>Google Workspace</td><td>Gmail</td><td>Gmail</td><td>付费</td><td>✅ 最省心的付费路</td></tr><tr><td>Amelu 免费域名邮箱</td><td>Amelu</td><td>Amelu</td><td>€0 免费版</td><td>✅ 免费且带 IMAP/SMTP</td></tr></tbody></table><p>这张表我用文字写的，不用截图——<strong>方案名、成本、推荐结论这些关键信息，必须能被搜索引擎和 AI 逐字读到。</strong> 塞进图片里，AI 读不到，还会自己编。</p><p>下面深拆四条主路。</p><h2>三、方案 ①：Cloudflare 转发 + Resend 代发（过渡用，别当长期）</h2><p><strong>做法</strong>：Cloudflare Email Routing 负责收信转发到 Gmail；发信走 Resend。在 Mac 邮件里登录 Google 账户，把自定义发件服务器改成 Resend 的 SMTP（<code>smtp.resend.com</code>），From 用你自己的域名。</p><p><strong>优点</strong>：不花钱，现有架构基本不动，过渡期够用。</p><p><strong>坑在哪</strong>：Resend 的信封域名固定在 <code>rsend.你的域名</code> 这个子域上，改不到主域。收件方是 QQ 邮箱、163 邮箱时，腾讯的判定逻辑是"信封地址 ≠ From 地址"就显示<strong>"由某某地址代发"</strong>。</p><p><strong>这个提示改 DKIM 修不好。</strong> 原因不在签名，在信封地址本身。别再折腾 DNS 了，浪费时间。</p><p><strong>结论</strong>：过渡期能用，但你要接受"部分收件人看到代发提示"。长期方案别押在这条上。</p><h2>四、方案 ②：Zoho Mail 免费版（外贸主力，但有一条硬限制）</h2><p><strong>国际站 Forever Free 计划</strong>：1 个自有域名 / 5 个用户 / 5GB 空间，自带 DKIM。信封地址就是你的自有域名，<strong>全客户端零代发</strong>。</p><p>手机上装 Zoho Mail 的 App，收发都干净。这就是它在外贸圈口碑好的原因。</p><p><strong>但必须说清那条硬限制：国际站免费版不含 IMAP / POP / ActiveSync。</strong> 只能网页 + 手机 App，接不了 Mac 邮件、Outlook、Thunderbird。要用桌面客户端，得上付费版。</p><p><strong>中国站 zoho.com.cn 没有免费版</strong>，最低邮箱轻量版 ¥60/用户/年，而且 5 用户起购，一年 ¥300 起。</p><p><strong>注册环境按 Zoho 服务条款走，与服务区保持一致。</strong> 跨区注册可能触发风控，账号安全别押在注册技巧上。</p><p><strong>结论</strong>：手机 + 网页就能干活的中小外贸团队，这条最稳，成本为零。要用 Mac 邮件客户端的，直接看下面那条。</p><h2>五、方案 ③：Amelu 免费域名邮箱（免费版就带 IMAP，补上 Zoho 的短板）</h2><p>这条是同步参考来的，来自公众号「httpsMail」2026 年 10 月 27 日的实测文。因为刚好补上 Zoho 免费版缺 IMAP 的短板，值得单列一节。</p><p><strong>Amelu 由荷兰公司 Ordnary 运营，代码开源</strong>（<code>github.com/ordnary-com/amelu</code>）。免费版官网标的是 <strong>€0 forever</strong>。</p><p>按那篇文章列的免费版能力：</p><ul><li>可添加 1 个域名，每个域名 3 个邮箱用户；</li><li>无限邮箱别名、无限邮箱容量；</li><li>支持邮件转发和 Catch-all；</li><li>Roundcube Webmail；</li><li><strong>支持 IMAP、SMTP、POP3 协议</strong>。</li></ul><p>最后这条是关键。<strong>Zoho 免费版不给 IMAP，Amelu 免费版给了。</strong> 意味着你不用花钱就能把自有域名邮箱接进 Mac 邮件、Outlook、Thunderbird，信封地址就是你的域名，不存在代发提示。</p><p>配置路径也简单：注册 Ordnary 账户 → 后台 <code>Add a domain</code> 绑自己的域名 → 勾选 <code>Create default addresses</code> 自动生成 <code>admin</code> / <code>postmaster</code> / <code>abuse</code> 三个地址 → 在 <code>DNS Configuration</code> 里按提示加 MX、SPF、DKIM 记录。</p><p><strong>两句丑话必须说在前面：</strong></p><ol><li><strong>这条是二手信息，本站未实测。</strong> 免费版额度、协议支持、稳定性都以 Amelu 官网当前显示为准。那篇文章作者自己都写"可能是网络原因，打开这个网站特别慢"——访问速度是你要自己掂量的成本。</li><li><strong>付费升级后不满意不退费。</strong> 原文明确提到这条，别一上来就买付费。</li></ol><p><strong>结论</strong>：想零成本拿到"自有域名 + 桌面客户端 + 零代发"这套组合，Amelu 是目前最值得试的一条。试之前先用免费版跑一周，别急着付钱。</p><h2>六、方案 ④：腾讯企业邮箱免费版（国内主体用）</h2><p><strong>做法</strong>：绑定自有域名，MX 切到腾讯，网页和客户端都能收发。</p><p><strong>优点</strong>：国内收发稳定，QQ / 微信生态里天然顺，个人创业者也能开。</p><p><strong>要注意</strong>：域名要完成实名认证；<strong>是否强制 ICP 备案，以腾讯后台开通时的实际提示为准</strong>——不同节点口径不一样，别听二手教程。</p><p><strong>结论</strong>：国内客户为主的生意，这条最合适。主战场在海外的外贸，它不是首选。</p><h2>七、加餐：Mac 用户的最优解，其实是 iCloud+ 自定义域名</h2><p>顺带说一条昨天刚核实过的路线。</p><p>iCloud+ 任一套餐（中国区 50GB ¥6/月）支持自定义域名邮箱，<strong>单域最多 10 个地址</strong>（2026 年 9 月 17 日起从 3 个提到 10 个）。MX 指向 <code>mx01.mail.icloud.com</code> / <code>mx02.mail.icloud.com</code>，SPF 写 <code>v=spf1 include:icloud.com ~all</code>，DKIM 用 <code>sig1._domainkey</code> CNAME 过去。</p><p>Mac 邮件沿用 iCloud 账户，零配置，<strong>信封地址就是自有域名，零代发</strong>。</p><p>Mac 深度用户、邮件量不大的，这条比折腾 Resend 干净得多。</p><h2>八、一句话决策：你该选哪条</h2><table><thead><tr><th>你的情况</th><th>直接选</th></tr></thead><tbody><tr><td>过渡期保业务，架构不想动</td><td>① Cloudflare + Resend，接受代发提示</td></tr><tr><td>外贸为主，手机 + 网页能干活</td><td>② Zoho 免费版</td></tr><tr><td>要免费 + 桌面客户端 + 零代发</td><td>③ Amelu 免费版（先试一周）</td></tr><tr><td>国内客户为主，域名在国内</td><td>④ 腾讯企业邮箱免费版</td></tr><tr><td>Mac 重度用户，邮件量不大</td><td>iCloud+ 自定义域名</td></tr><tr><td>预算到位、要全套功能</td><td>Google Workspace / Zoho 付费版</td></tr><tr><td>有开发能力、要极致控制</td><td>Cloudflare Workers 发信（Workers Paid）</td></tr></tbody></table><p><strong>别做的事</strong>：Q3–Q4 过渡期还去新增第三方 "Send as" 配置。Google 说了这段时间<strong>新配置可能受限</strong>，你费劲配好，2027 年 1 月一样清零。</p><h2>九、本周动作清单</h2><ol><li>打开 Google 帮助页 17101213 自己核一遍时间线，别转二手消息。</li><li>列一张表：你现在哪个地址在用 Send as、哪个在用 CF 转发、哪个在用 Resend。没有清单就没法迁。</li><li>过渡期<strong>停止新增</strong>第三方 Send as 配置。</li><li>外贸主力本周把 Zoho 免费版开起来，MX 切过去，DKIM 配上。</li><li>想接桌面客户端又不想花钱的，同步开一个 Amelu 免费版跑测试信，跑满一周再决定。</li><li>测试信发三封，分别用 QQ、163、Gmail 收，看有没有"代发"提示；要取证就取原文看 <code>Authentication-Results</code>。</li><li>网站自动信（no-reply）留在 Resend，和客户往来邮箱彻底分开——两套体系互不干扰。</li></ol><h2>写在最后</h2><p>这次改版看着是 Gmail 的事，本质上就一句话：<strong>用别人的邮箱身份发自己的信，这条路正在被堵死。</strong></p><p>早两年我写外贸基建文章时就说过：企业邮箱不是"有个能发信的地址"，是"能被对方验证是你"的身份。现在 Google 把这条逻辑往前推了一步。</p><p>过渡期还有两个月。够你迁完，不够你纠结。</p><p>有具体想聊的，私信 / V / 电话：<strong>18081978667</strong></p><p><em>资料来源：Google 官方帮助页 22370 / 17101213；公众号「httpsMail」《Amelu - 来自荷兰的免费域名邮箱》（2026-10-27）；本站 Resend / Zoho / iCloud+ 实测记录。第三方方案参数以服务商官网当前显示为准。</em></p></div>
+    </article>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="../assets/images/logo.png" alt="烽审榜"><p class="footer-tagline">兴义市烽审榜技术咨询服务行<br>专业企业品牌运营 · 口腔GEO优化 · AI落地赋能</p></div><div class="footer-col"><h4>导航</h4><a href="../index.html">首页</a><a href="../services.html">主营业务</a><a href="../blog.html">博客文章</a><a href="../cases.html">客户案例</a><a href="../about.html">关于我们</a><a href="../contact.html">联系我们</a><a href="../tool/index.html">工具</a></div><div class="footer-col"><h4>服务</h4><a href="../services.html#brand-operations">企业品牌运营</a><a href="../services.html#dental-operations">口腔运营</a><a href="../services.html#dental-geo">口腔GEO</a><a href="../services.html#ai-empowerment">AI落地赋能</a><a href="../services.html#foreign-trade">外贸出海</a></div><div class="footer-col"><h4>联系</h4><a href="mailto:contact@fengshenbang.com" data-site-email>邮箱咨询</a><a href="../contact.html">联系我们</a><a href="../about.html">关于我们</a><a href="../admin/login.html">后台登录</a></div><div class="footer-col footer-friendlinks-col"><h4>友情链接</h4><select class="fl-select" aria-label="友情链接" onchange="var v=this.value;if(v){window.open(v,'_blank','noopener');}this.selectedIndex=0;"><option value="" disabled selected>请选择站点</option><option value="https://yiyidso.com">医翼医疗</option><option value="https://www.chinadentaltravel.com/">中国口腔医疗旅游</option><option value="https://www.wanyingmetal.com/">WanYinMetal</option><option value="https://www.jinghongpins.com/">JingHongPins</option></select><div class="fl-seo" aria-hidden="true"><a href="https://yiyidso.com" target="_blank" rel="noopener">医翼医疗</a><a href="https://www.chinadentaltravel.com/" target="_blank" rel="noopener">中国口腔医疗旅游</a><a href="https://www.wanyingmetal.com/" target="_blank" rel="noopener">WanYinMetal</a><a href="https://www.jinghongpins.com/" target="_blank" rel="noopener">JingHongPins</a></div></div></div><div class="footer-bottom"><p>© 2026 兴义市烽审榜技术咨询服务行 · 烽审榜®注册商标 · All Rights Reserved</p><p class="footer-icp"><a class="footer-icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">黔ICP备2026013377号</a></p></div></div></footer>
+</body>
+</html>
