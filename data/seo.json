@@ -232,8 +232,8 @@
     "keywords": "口腔GEO,外行澯烽哥,烽审榜,安顺市广播电视台,企业家日报,智媒贵阳,AI搜索,生成式引擎优化,贵州口腔营销"
   },
   "blog_gmail-sendas-2027": {
-    "title": "Gmail 停止第三方邮箱 Send as 怎么办？2027 年 1 月生效，6 套外贸邮箱方案对比 | 外行澯烽哥",
-    "description": "2027 年 1 月起 Gmail 不再支持第三方邮箱地址\"以此身份发送\"。本文对比 Cloudflare+Resend、Zoho Mail、Amelu、腾讯企业邮箱、Google Workspace 等 6 套方案的成本、收发线路与长期可用性，指出 Resend 信封子域导致 QQ/163 显示\"代发\"改 DKIM 修不好、Zoho 免费版不含 IMAP 等关键事实。",
+    "title": "Gmail 停止第三方邮箱 Send as 怎么办？2027 年 1 月生效，7 套外贸邮箱方案对比 | 外行澯烽哥",
+    "description": "2027 年 1 月起 Gmail 不再支持第三方邮箱地址\"以此身份发送\"。本文对比 Cloudflare+Resend（Mac 邮件 / Thunderbird）、Zoho Mail、Amelu、腾讯企业邮箱、Google Workspace 等 7 套方案的成本、收发线路与长期可用性，指出 Resend 只管发信无 IMAP、信封子域导致 QQ/163 显示\"代发\"改 DKIM 修不好、Zoho 免费版不含 IMAP 等关键事实。",
     "keywords": "Gmail Send as 停止,2027 Gmail 改版,第三方邮箱代发,外贸邮箱,企业邮箱,Cloudflare Email Routing,Resend,Zoho Mail 免费版,Amelu 免费域名邮箱,腾讯企业邮箱,Google Workspace,IMAP,DKIM,外行澯烽哥"
   }
 }
