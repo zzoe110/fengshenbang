@@ -235,5 +235,10 @@
     "title": "Gmail 停止第三方邮箱 Send as 怎么办？2027 年 1 月生效，7 套外贸邮箱方案对比 | 外行澯烽哥",
     "description": "2027 年 1 月起 Gmail 不再支持第三方邮箱地址\"以此身份发送\"。本文对比 Cloudflare+Resend（Mac 邮件 / Thunderbird）、Zoho Mail、Amelu、腾讯企业邮箱、Google Workspace 等 7 套方案的成本、收发线路与长期可用性，指出 Resend 只管发信无 IMAP、信封子域导致 QQ/163 显示\"代发\"改 DKIM 修不好、Zoho 免费版不含 IMAP 等关键事实。",
     "keywords": "Gmail Send as 停止,2027 Gmail 改版,第三方邮箱代发,外贸邮箱,企业邮箱,Cloudflare Email Routing,Resend,Zoho Mail 免费版,Amelu 免费域名邮箱,腾讯企业邮箱,Google Workspace,IMAP,DKIM,外行澯烽哥"
+  },
+  "blog_dental-website-one-shot-prompt": {
+    "title": "口腔机构官网怎么做？填 10 项信息，一次跑出能收录的静态站 | 外行澯烽哥",
+    "description": "口腔机构官网怎么做？这份零品牌提示词模板，填 10 项机构信息，让 AI 一次跑出静态站：SSG 架构、SEO 硬指标、GEO 七类页面、JSON-LD 双实体、医疗合规五类红线、中文排版坑，附上线清单与自检表。",
+    "keywords": "口腔机构官网怎么做,口腔诊所官网建设,口腔官网SEO清单,口腔GEO,静态官网生成提示词,JSON-LD双实体,医疗合规官网,AI生成官网,外行澯烽哥"
   }
 }
