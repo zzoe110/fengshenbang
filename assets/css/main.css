@@ -913,54 +913,9 @@ button {
   text-decoration: underline;
 }
 
-/* 页脚友情链接（下拉 <select>，数据来自 data/friendlinks.json，后台可图形管理增删） */
+/* 页脚友情链接（平铺 <a>，数据来自 data/friendlinks.json，后台可图形管理增删）
+   链接样式直接复用 .footer-col a，与「导航 / 服务」两列完全一致 */
 .fl-mount { margin-top: 0.2rem; }
-.fl-select {
-  width: 100%;
-  max-width: 200px;
-  padding: 0.5rem 1.8rem 0.5rem 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-secondary, #fff);
-  color: var(--color-text-secondary, #333);
-  font-size: var(--fs-sm);
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  appearance: none;
-  -webkit-appearance: none;
-  /* 金色下拉箭头（用渐变绘制，免去外链图标，明暗主题自适应） */
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--color-gold-primary) 50%),
-    linear-gradient(135deg, var(--color-gold-primary) 50%, transparent 50%);
-  background-position:
-    calc(100% - 18px) calc(50% - 2px),
-    calc(100% - 13px) calc(50% - 2px);
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
-}
-.fl-select:hover,
-.fl-select:focus {
-  border-color: var(--color-gold-primary);
-  box-shadow: 0 0 0 3px rgba(201, 162, 92, 0.15); /* 金色辉光，与品牌色一致 */
-  outline: none;
-}
-/* 仅供搜索引擎 / AI 爬虫抓取的隐藏锚点（<select> 的 <option> 不被爬虫索引） */
-.fl-seo {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
-  margin: -1px;
-}
-.fl-seo a {
-  color: var(--color-text-tertiary);
-  font-size: var(--fs-xs);
-  text-decoration: none;
-}
 
 /* 小屏：页脚网格降到 2 列，品牌占满整行 */
 @media (max-width: 860px) {

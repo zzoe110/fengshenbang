@@ -110,7 +110,8 @@
       '</footer>';
   }
 
-  // 异步加载友情链接并以「下拉 <select>」注入页脚（数据来自 data/friendlinks.json，后台可图形管理增删）
+  // 异步加载友情链接并以平铺 <a> 注入页脚（数据来自 data/friendlinks.json，后台可图形管理增删）
+  // 真实链接可被搜索引擎 / AI 爬虫抓取；样式复用 .footer-col a，与导航/服务列一致
   function loadFriendLinks(base) {
     fetch(base + 'data/friendlinks.json')
       .then(function (r) { return r.ok ? r.json() : []; })
@@ -123,20 +124,9 @@
           if (col) col.style.display = 'none';
           return;
         }
-        var select = '<select class="fl-select" aria-label="友情链接" ' +
-          'onchange="var v=this.value; if(v){ window.open(v, \'_blank\', \'noopener\'); } this.selectedIndex=0;">' +
-          '<option value="" disabled selected>请选择站点</option>' +
-          list.map(function (l) {
-            return '<option value="' + esc(l.url) + '">' + esc(l.name) + '</option>';
-          }).join('') +
-          '</select>';
-        // 隐藏的 SEO 锚点：<select> 的 <option> 不被搜索引擎 / AI 爬虫索引，此处补一组可抓取的 <a>
-        var seo = '<div class="fl-seo" aria-hidden="true">' +
-          list.map(function (l) {
-            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + '</a>';
-          }).join('') +
-          '</div>';
-        mount.innerHTML = select + seo;
+        mount.innerHTML = list.map(function (l) {
+          return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + '</a>';
+        }).join('');
       })
       .catch(function () {});
   }

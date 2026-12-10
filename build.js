@@ -257,21 +257,13 @@ function renderFooter(base) {
     if (it.email) return '<a href="' + it.href + '" data-site-email>' + esc(it.label) + '</a>';
     return '<a href="' + base + it.href + '">' + esc(it.label) + '</a>';
   }).join('');
-  // 友情链接：下拉 <select>（后台 data/friendlinks.json 可图形管理增删）+ 隐藏 SEO 锚点
+  // 友情链接：平铺 <a>（后台 data/friendlinks.json 可图形管理增删）
+  // 直接用真实链接，搜索引擎 / AI 爬虫可抓取；样式复用 .footer-col a，与导航/服务列一致
   const flHas = SITE.friendLinks && SITE.friendLinks.length;
-  const flSelect = flHas
-    ? '<select class="fl-select" aria-label="友情链接" onchange="var v=this.value;if(v){window.open(v,\'_blank\',\'noopener\');}this.selectedIndex=0;">' +
-        '<option value="" disabled selected>请选择站点</option>' +
-        SITE.friendLinks.map(l => '<option value="' + esc(l.url) + '">' + esc(l.name) + '</option>').join('') +
-      '</select>'
-    : '';
-  const flSeo = flHas
-    ? '<div class="fl-seo" aria-hidden="true">' +
+  const flCol = flHas
+    ? '<div class="footer-col footer-friendlinks-col"><h4>友情链接</h4>' +
         SITE.friendLinks.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + '</a>').join('') +
       '</div>'
-    : '';
-  const flCol = flHas
-    ? '<div class="footer-col footer-friendlinks-col"><h4>友情链接</h4>' + flSelect + flSeo + '</div>'
     : '';
   return '' +
     '<footer class="footer"><div class="container">' +
