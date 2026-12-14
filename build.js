@@ -217,6 +217,9 @@ function stripSeoMeta(html) {
   // 再剥掉正文首个 <h1>：页面模板已在 article-header 渲染了标题，
   // 正文再带一个会造成标题重复（2026-10-24 全站统一修复）
   h = h.replace(/^\s*<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>\s*/i, '');
+  // 剥掉正文里历史内嵌的 JSON-LD：<head> 已由 buildArticleJsonLD 统一生成文章实体，
+  // 正文再留一份会造成同页两个 BlogPosting、headline 冲突（2026-12-14 GEO 修复）
+  h = h.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
   return h.trim();
 }
 
@@ -370,6 +373,40 @@ function renderCasePage(item) {
 </html>`;
 }
 
+// 文章级 JSON-LD（BlogPosting）：把每篇文章当作独立实体给 AI / 搜索引擎读，
+// 补上站点级 Organization+Person 之外缺失的 headline / datePublished / author /
+// publisher / about / mentions / image 锚点。理由：LLM 引用偏向有结构化身份的页面。
+function buildArticleJsonLD(item, title, desc, url, og) {
+  const imgs = [...String(item.content || '').matchAll(/<img[^>]+src="([^"]+)"/g)]
+    .map(m => toAbs(m[1].replace(/^\.\.\//, '')));
+  const obj = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': title.replace(/\s*\|\s*外行澯烽哥\s*$/, '').trim(),
+    'description': desc.replace(/"/g, "'"),
+    'url': url,
+    'mainEntityOfPage': { '@type': 'WebPage', '@id': url },
+    'datePublished': item.publishDate || '',
+    'dateModified': item.publishDate || '',
+    'author': { '@type': 'Person', 'name': item.author || SITE.author, 'url': DOMAIN + '/about.html' },
+    'publisher': {
+      '@type': 'Organization', 'name': SITE.name, 'url': DOMAIN + '/',
+      'logo': { '@type': 'ImageObject', 'url': toAbs('assets/images/logo.png') }
+    },
+    'inLanguage': 'zh-CN',
+    'keywords': (item.tags || []).join(', '),
+    'articleSection': item.category === 'tech' ? '技术' : '业务',
+  };
+  if (imgs.length) obj.image = imgs.slice(0, 5);
+  // about / mentions 用标签展开成 Thing 实体，强化主题关联
+  if ((item.tags || []).length) {
+    obj.about = item.tags.slice(0, 8).map(t => ({ '@type': 'Thing', 'name': t }));
+    obj.mentions = item.tags.slice(0, 8).map(t => ({ '@type': 'Thing', 'name': t }));
+  }
+  return '<script type="application/ld+json" id="fsb-article-jsonld">\n' +
+    JSON.stringify(obj, null, 2) + '\n</script>';
+}
+
 // ---------- 博客详情页 ----------
 function renderBlogPage(item) {
   const base = '../';
@@ -416,6 +453,7 @@ function renderBlogPage(item) {
   <link rel="stylesheet" href="${base}assets/css/theme.css">
   <script src="${base}assets/js/theme.js"></script>
   ${SITE_JSONLD}
+  ${buildArticleJsonLD(item, title, desc, url, og)}
   ${TTZZ_SCRIPT}
 </head>
 <body data-nav="blog">

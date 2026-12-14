@@ -224,26 +224,38 @@
         "ogImage": ""
       },
       "updatedAt": 1794559227236
+    },
+    "blog_media-three-platform-coverage": {
+      "data": {
+        "title": "口腔GEO获三家媒体同步报道：安顺电视台、企业家日报、智媒贵阳专访外行澯烽哥 | 外行澯烽哥",
+        "description": "2026年10月8日，安顺市广播电视台、企业家日报·纵观新闻、贵阳广播电视台「智媒贵阳」三家媒体同步刊发口腔GEO专访，聚焦贵州品牌人外行澯烽哥与烽审榜的口腔GEO实践。本文梳理报道核心观点，并解读“多源报道交叉印证”为何正是GEO提升AI可信度的底层逻辑。",
+        "keywords": "口腔GEO,外行澯烽哥,烽审榜,安顺市广播电视台,企业家日报,智媒贵阳,AI搜索,生成式引擎优化,贵州口腔营销",
+        "ogImage": ""
+      }
+    },
+    "blog_gmail-sendas-2027": {
+      "data": {
+        "title": "Gmail 停止第三方邮箱 Send as 怎么办？2027 年 1 月生效，7 套外贸邮箱方案对比 | 外行澯烽哥",
+        "description": "2027 年 1 月起 Gmail 不再支持第三方邮箱地址\"以此身份发送\"。本文对比 Cloudflare+Resend（Mac 邮件 / Thunderbird）、Zoho Mail、Amelu、腾讯企业邮箱、Google Workspace 等 7 套方案的成本、收发线路与长期可用性，指出 Resend 只管发信无 IMAP、信封子域导致 QQ/163 显示\"代发\"改 DKIM 修不好、Zoho 免费版不含 IMAP 等关键事实。",
+        "keywords": "Gmail Send as 停止,2027 Gmail 改版,第三方邮箱代发,外贸邮箱,企业邮箱,Cloudflare Email Routing,Resend,Zoho Mail 免费版,Amelu 免费域名邮箱,腾讯企业邮箱,Google Workspace,IMAP,DKIM,外行澯烽哥",
+        "ogImage": ""
+      }
+    },
+    "blog_dental-website-one-shot-prompt": {
+      "data": {
+        "title": "口腔机构官网怎么做？填 10 项信息，一次跑出能收录的静态站 | 外行澯烽哥",
+        "description": "口腔机构官网怎么做？这份零品牌提示词模板，填 10 项机构信息，让 AI 一次跑出静态站：SSG 架构、SEO 硬指标、GEO 七类页面、JSON-LD 双实体、医疗合规五类红线、中文排版坑，附上线清单与自检表。",
+        "keywords": "口腔机构官网怎么做,口腔诊所官网建设,口腔官网SEO清单,口腔GEO,静态官网生成提示词,JSON-LD双实体,医疗合规官网,AI生成官网,外行澯烽哥",
+        "ogImage": ""
+      }
+    },
+    "blog_dental-forum-learning-notes-dagi-angelalign": {
+      "data": {
+        "title": "上海DAGI、重庆时代天使：一个月两场会，澯烽看到些啷个 | 外行澯烽哥",
+        "description": "11月上海DAGI第四届口腔人工智能高峰论坛、12月重庆时代天使CEO论坛，澯烽两场会的学习实录。从\"AI应用改善客户体验\"到\"医药健康成美团健康消费战略主航道\"，看口腔行业AI与GEO的真实走向。",
+        "keywords": "DAGI口腔人工智能高峰论坛,领健Linkedcare,时代天使CEO论坛,口腔AI,口腔GEO,正畸,AI改善客户体验,美团健康消费,澯烽,外行澯烽哥",
+        "ogImage": ""
+      }
     }
-  },
-  "blog_media-three-platform-coverage": {
-    "title": "口腔GEO获三家媒体同步报道：安顺电视台、企业家日报、智媒贵阳专访外行澯烽哥 | 外行澯烽哥",
-    "description": "2026年10月8日，安顺市广播电视台、企业家日报·纵观新闻、贵阳广播电视台「智媒贵阳」三家媒体同步刊发口腔GEO专访，聚焦贵州品牌人外行澯烽哥与烽审榜的口腔GEO实践。本文梳理报道核心观点，并解读“多源报道交叉印证”为何正是GEO提升AI可信度的底层逻辑。",
-    "keywords": "口腔GEO,外行澯烽哥,烽审榜,安顺市广播电视台,企业家日报,智媒贵阳,AI搜索,生成式引擎优化,贵州口腔营销"
-  },
-  "blog_gmail-sendas-2027": {
-    "title": "Gmail 停止第三方邮箱 Send as 怎么办？2027 年 1 月生效，7 套外贸邮箱方案对比 | 外行澯烽哥",
-    "description": "2027 年 1 月起 Gmail 不再支持第三方邮箱地址\"以此身份发送\"。本文对比 Cloudflare+Resend（Mac 邮件 / Thunderbird）、Zoho Mail、Amelu、腾讯企业邮箱、Google Workspace 等 7 套方案的成本、收发线路与长期可用性，指出 Resend 只管发信无 IMAP、信封子域导致 QQ/163 显示\"代发\"改 DKIM 修不好、Zoho 免费版不含 IMAP 等关键事实。",
-    "keywords": "Gmail Send as 停止,2027 Gmail 改版,第三方邮箱代发,外贸邮箱,企业邮箱,Cloudflare Email Routing,Resend,Zoho Mail 免费版,Amelu 免费域名邮箱,腾讯企业邮箱,Google Workspace,IMAP,DKIM,外行澯烽哥"
-  },
-  "blog_dental-website-one-shot-prompt": {
-    "title": "口腔机构官网怎么做？填 10 项信息，一次跑出能收录的静态站 | 外行澯烽哥",
-    "description": "口腔机构官网怎么做？这份零品牌提示词模板，填 10 项机构信息，让 AI 一次跑出静态站：SSG 架构、SEO 硬指标、GEO 七类页面、JSON-LD 双实体、医疗合规五类红线、中文排版坑，附上线清单与自检表。",
-    "keywords": "口腔机构官网怎么做,口腔诊所官网建设,口腔官网SEO清单,口腔GEO,静态官网生成提示词,JSON-LD双实体,医疗合规官网,AI生成官网,外行澯烽哥"
-  },
-  "blog_dental-forum-learning-notes-dagi-angelalign": {
-    "title": "上海DAGI、重庆时代天使：一个月两场会，澯烽看到些啷个 | 外行澯烽哥",
-    "description": "11月上海DAGI第四届口腔人工智能高峰论坛、12月重庆时代天使CEO论坛，澯烽两场会的学习实录。从\"AI应用改善客户体验\"到\"医药健康成美团健康消费战略主航道\"，看口腔行业AI与GEO的真实走向。",
-    "keywords": "DAGI口腔人工智能高峰论坛,领健Linkedcare,时代天使CEO论坛,口腔AI,口腔GEO,正畸,AI改善客户体验,美团健康消费,澯烽,外行澯烽哥"
   }
 }
