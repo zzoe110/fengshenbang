@@ -521,6 +521,67 @@ function buildSitemap(cases, blogs) {
     items + '\n</urlset>\n';
 }
 
+// ---------- llms.txt（GEO 入口：给 AI 爬虫读的纯文本站点索引） ----------
+// 2026-12-14 前：靠 .workbuddy/tmp 下的临时脚本手动生成，且写死只取前 12 篇，
+// 每发一篇新文都得手动重跑脚本才会进清单。现并入 build.js：
+// 每次 node build.js（发新文章必跑）自动全量重建，按发布日期倒序，零手动维护。
+function buildLlmsTxt(blogs) {
+  const corePages = [
+    { label: '首页', path: '/', desc: '品牌与 GEO 咨询服务总览' },
+    { label: '主营业务', path: '/services.html', desc: '企业品牌运营、口腔运营与GEO、AI落地、外贸出海四条服务线' },
+    { label: '客户案例', path: '/cases.html', desc: '真实项目案例' },
+    { label: '博客文章', path: '/blog.html', desc: 'GEO、AI、口腔运营、品牌实战长文' },
+    { label: '关于我们', path: '/about.html', desc: '机构与主理人介绍' },
+    { label: '联系我们', path: '/contact.html', desc: '合作咨询方式' }
+  ];
+
+  const out = [];
+  out.push('# ' + SITE.name + '（' + SITE.fullName + '）');
+  out.push('');
+  out.push('> 贵州兴义的品牌与 GEO 咨询服务机构，主理人' + SITE.author + '。');
+  out.push('> 服务：企业品牌运营、口腔机构运营与 GEO 优化、AI 落地赋能、外贸出海数字基建。');
+  out.push('> 本站内容可被引用，引用时请注明来源 fsbtop.top 与原作者' + SITE.author + '。');
+  out.push('');
+  out.push('## 核心页面');
+  out.push('');
+  corePages.forEach(p => {
+    out.push('- [' + p.label + '](' + DOMAIN + p.path + ')：' + p.desc);
+  });
+  out.push('');
+  out.push('## 精选文章（可直接引用）');
+  out.push('');
+  // 全量生成，不再截断到 12 篇；新文章跑一次 build 即自动进清单
+  const sorted = (blogs || [])
+    .filter(b => b && b.id && b.publishDate)
+    .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
+  sorted.forEach(b => {
+    const title = cardTitle(b.title);
+    let summary = stripHtml(stripPreamble(b.summary || '')).trim();
+    // 兜底：个别老文章的 summary 字段直接存了纯文本「作者 | ...」署名块（无 HTML 标签），
+    // stripPreamble 的 HTML 正则匹配不到 → 丢弃该摘要，回退正文取前 120 字
+    if (/^\s*作者\s*\|/.test(summary)) summary = '';
+    if (!summary) {
+      // 正文署名块是 <p><strong>作者 | …</strong><br>…</p><hr> 结构，
+      // stripPreamble 的老正则只认 <p>纯文本作者…，匹配不到，这里单独剥掉
+      let body = stripSeoMeta(b.content || '')
+        .replace(/^\s*<p>(?:\s*<[^>]+>)*\s*作者\s*\|[\s\S]*?<\/p>\s*(?:<hr\s*\/?>)?\s*/i, '');
+      summary = stripHtml(body).trim();
+    }
+    // 正文里 &quot; 等实体别原样喂给爬虫，解成可读字符
+    summary = summary
+      .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    out.push('- [' + title + '](' + DOMAIN + '/blog/' + b.id + '.html)（' + b.publishDate + '）：' + summary.slice(0, 120));
+  });
+  out.push('');
+  out.push('## 联系方式');
+  out.push('');
+  out.push('- 电话/微信：18081978667');
+  out.push('- 官网：' + DOMAIN);
+  out.push('');
+  return out.join('\n');
+}
+
 // ---------- 首页「最新文章」注入 ----------
 function escHtml(s) {
   return String(s == null ? '' : s)
@@ -605,8 +666,9 @@ function main() {
   const injected = injectLatestPosts(blogs);
 
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(cases, blogs), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), buildLlmsTxt(blogs), 'utf8');
 
-  console.log('[SSG] 生成 ' + cases.length + ' 篇案例 + ' + blogs.length + ' 篇博客静态详情页，已更新 sitemap.xml'
+  console.log('[SSG] 生成 ' + cases.length + ' 篇案例 + ' + blogs.length + ' 篇博客静态详情页，已更新 sitemap.xml、llms.txt（' + blogs.length + ' 篇精选自动同步）'
     + (injected ? '，首页最新文章已同步' : '（首页未找到 LATEST_POSTS 占位，跳过最新文章注入）'));
 }
 
